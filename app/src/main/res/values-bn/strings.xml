@@ -1,0 +1,224 @@
+<resources>
+    <string name="app_name">তাসবিহ মাস্টার - তাসবিহ, জিকির কাউন্টার</string>
+    <string name="app_title">তাসবিহ মাস্টার</string>
+    <string name="app_subtitle">তাসবিহ • জিকির কাউন্টার</string>
+    <string name="splash_tagline">গণনা • স্মরণ • অগ্রগতি</string>
+    <string name="label_sound">শব্দ</string>
+    <string name="label_volume">ভলিউম কী</string>
+    <string name="counter_set_target">লক্ষ্য নির্ধারণ করুন</string>
+    <string name="counter_set_target_message">বর্তমান লক্ষ্য: %1$d। একটি প্রিসেট বেছে নিন অথবা 1 থেকে 1,000,000-এর মধ্যে কাস্টম লক্ষ্য লিখুন।</string>
+
+    <!-- Navigation -->
+    <string name="nav_counters">কাউন্টার</string>
+    <string name="nav_statistics">পরিসংখ্যান</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="action_back">ফিরে যান</string>
+
+    <!-- Counter screen -->
+    <string name="counter_of_target">%1$d-এর মধ্যে</string>
+    <string name="counter_position">%2$d-এর মধ্যে %1$d</string>
+    <string name="counter_rounds_label">রাউন্ড</string>
+    <string name="counter_progress_label">অগ্রগতি</string>
+    <string name="counter_total_count_label">মোট গণনা</string>
+    <string name="counter_session_label">সেশন</string>
+    <string name="counter_tap_hint">গণনা করতে রিংয়ে ট্যাপ করুন</string>
+    <string name="counter_round_complete">রাউন্ড %1$d সম্পন্ন</string>
+
+    <!-- Actions -->
+    <string name="action_undo">ফিরিয়ে নিন</string>
+    <string name="action_reset">রিসেট</string>
+    <string name="action_increment">একটি গণনা যোগ করুন</string>
+    <string name="action_decrement">একটি গণনা সরান</string>
+    <string name="action_previous">আগের জিকির</string>
+    <string name="action_next">পরের জিকির</string>
+
+    <!-- Reset confirmation -->
+    <string name="dialog_reset_title">এই কাউন্টারটি রিসেট করবেন?</string>
+    <string name="dialog_reset_message">এটি %1$s-এর বর্তমান গণনা, রাউন্ড ও সেশন সময় মুছে ফেলবে। সংরক্ষিত ইতিহাস মুছে যাবে না।</string>
+    <string name="dialog_reset_confirm">কাউন্টার রিসেট করুন</string>
+    <string name="dialog_cancel">বাতিল</string>
+
+    <!-- Counter list -->
+    <string name="counters_search_placeholder">কাউন্টার খুঁজুন</string>
+    <string name="counters_search_clear">অনুসন্ধান মুছুন</string>
+    <string name="counters_active_badge">সক্রিয়</string>
+    <string name="counters_no_results">“%1$s”-এর সাথে কোনো কাউন্টার মেলেনি।</string>
+    <string name="counters_empty_title">এখনও কোনো কাউন্টার নেই</string>
+    <string name="counters_empty_body">গণনা শুরু করতে আপনার প্রথম জিকির কাউন্টার যোগ করুন।</string>
+    <string name="counters_status_active">সক্রিয় কাউন্টার</string>
+    <string name="counters_status_in_progress">চলমান</string>
+    <string name="counters_status_not_started">শুরু হয়নি</string>
+    <string name="counter_count_of_target">%1$d / %2$d</string>
+    <plurals name="counters_count">
+        <item quantity="one">%1$dটি কাউন্টার</item>
+        <item quantity="other">%1$dটি কাউন্টার</item>
+    </plurals>
+    <plurals name="counter_rounds_short">
+        <item quantity="one">%1$dটি রাউন্ড</item>
+        <item quantity="other">%1$dটি রাউন্ড</item>
+    </plurals>
+
+    <!-- Counter editor -->
+    <string name="editor_title_new">নতুন কাউন্টার</string>
+    <string name="editor_title_edit">কাউন্টার সম্পাদনা</string>
+    <string name="editor_subtitle_new">আপনার তালিকায় একটি জিকির যোগ করুন</string>
+    <string name="editor_subtitle_edit">পরিবর্তন সাথে সাথে প্রয়োগ হবে</string>
+    <string name="editor_name_label">নাম</string>
+    <string name="editor_name_placeholder">যেমন সুবহানাল্লাহ</string>
+    <string name="editor_name_helper">প্রধান কাউন্টার ও আপনার তালিকায় দেখানো হয়।</string>
+    <string name="editor_arabic_label">আরবি লেখা (ঐচ্ছিক)</string>
+    <string name="editor_arabic_placeholder">যেমন سُبْحَانَ ٱللَّٰهِ</string>
+    <string name="editor_target_label">প্রতি রাউন্ডের লক্ষ্য</string>
+    <string name="editor_target_helper">1 থেকে 1000000-এর মধ্যে</string>
+    <string name="editor_target_error">1 থেকে 1000000-এর মধ্যে একটি সংখ্যা লিখুন</string>
+    <string name="editor_save">কাউন্টার সংরক্ষণ করুন</string>
+    <string name="editor_keeps_count_note">সম্পাদনার সময় গণনা, রাউন্ড ও চলমান টাইমার সংরক্ষিত থাকে।</string>
+
+    <!-- Counter actions -->
+    <string name="action_add_counter">কাউন্টার যোগ করুন</string>
+    <string name="action_new_counter">নতুন কাউন্টার</string>
+    <string name="action_edit_counter">কাউন্টার সম্পাদনা</string>
+    <string name="action_delete_counter">কাউন্টার মুছুন</string>
+    <string name="action_reset_counter">কাউন্টার রিসেট করুন</string>
+    <string name="action_view_statistics">পরিসংখ্যান দেখুন</string>
+    <string name="action_open_counter">%1$s খুলুন</string>
+    <string name="action_reset_counter_for">%1$s রিসেট করুন</string>
+    <string name="action_view_statistics_for">%1$s-এর পরিসংখ্যান দেখুন</string>
+    <string name="action_edit_counter_for">%1$s সম্পাদনা করুন</string>
+    <string name="action_delete_counter_for">%1$s মুছুন</string>
+
+    <!-- Delete confirmation -->
+    <string name="dialog_delete_title">এই কাউন্টারটি মুছবেন?</string>
+    <string name="dialog_delete_message">“%1$s” এবং এর বর্তমান গণনা এই ডিভাইস থেকে মুছে যাবে। এটি ফিরিয়ে আনা যাবে না।</string>
+    <string name="dialog_delete_confirm">মুছুন</string>
+
+    <!-- Main counter empty state -->
+    <string name="counter_empty_title">এখনও গণনার কিছু নেই</string>
+    <string name="counter_empty_body">একটি জিকির কাউন্টার যোগ করুন, তারপর শুরু করতে রিংয়ে ট্যাপ করুন।</string>
+
+    <!-- Upcoming screens -->
+    <string name="milestone_coming">%1$s-এ আসছে</string>
+    <string name="placeholder_counters">আপনার জিকির কাউন্টার খুঁজুন, যোগ করুন, সম্পাদনা করুন ও বদলান।</string>
+    <string name="placeholder_statistics">দৈনিক মোট, ধারাবাহিকতা ও সারাজীবনের চার্ট।</string>
+    <string name="placeholder_statistics_for">%1$s-এর দৈনিক মোট, ধারাবাহিকতা ও সারাজীবনের চার্ট।</string>
+    <string name="stats_context">কাউন্টার · %1$s</string>
+    <string name="placeholder_settings">শব্দ, কম্পন, রিমাইন্ডার ও প্রদর্শন বিকল্প।</string>
+
+    <!-- About screen -->
+    <string name="about_app_name">তাসবি</string>
+    <string name="about_version">সংস্করণ 1.0</string>
+    <string name="about_description">দৈনিক স্মরণের জন্য ব্যক্তিগত জিকির কাউন্টার।</string>
+    <string name="about_privacy">ডেটা এই ডিভাইসেই সংরক্ষিত থাকে। আপনার সম্মতি ছাড়া কোনো ডেটা পাঠানো হয় না।</string>
+    <string name="about_no_ads">কোনো বিজ্ঞাপন নেই, বাধ্যতামূলক অ্যাকাউন্ট নেই, ক্লাউড সিঙ্ক নেই।</string>
+    <string name="about_cloud_sync">ক্লাউড সিঙ্ক্রোনাইজেশন পরবর্তী ধাপে পরিকল্পিত।</string>
+
+    <!-- Reminder -->
+    <string name="reminder_title_format">রিমাইন্ডার: %1$s</string>
+    <string name="reminder_body">আপনার জিকির কাউন্টারের সময় হয়েছে</string>
+
+    <!-- M06 Auto counter -->
+    <string name="auto_counter_label">স্বয়ংক্রিয় গণনা</string>
+    <string name="auto_counter_active">স্বয়ংক্রিয় গণনা চলছে</string>
+    <string name="auto_counter_start">শুরু</string>
+    <string name="auto_counter_pause">বিরতি</string>
+    <string name="auto_counter_resume">চালিয়ে যান</string>
+    <string name="auto_counter_stop">বন্ধ</string>
+    <string name="auto_counter_interval">বিরতি সময়</string>
+    <string name="auto_counter_seconds">%1$dসে</string>
+
+    <!-- M06 Volume-button counting -->
+    <string name="volume_button_counting">ভলিউম বোতাম দিয়ে গণনা</string>
+    <string name="volume_button_counting_on">ভলিউম বোতাম গণনা: চালু</string>
+    <string name="volume_button_counting_off">ভলিউম বোতাম গণনা: বন্ধ</string>
+    <!-- Sound toggle for count feedback -->
+    <string name="sound_count_toggle">গণনায় শব্দ</string>
+    <string name="sound_count_on">শব্দ চালু</string>
+    <string name="sound_count_off">শব্দ বন্ধ</string>
+    <!-- M03 Reset to default -->
+    <string name="reset_to_default">ডিফল্টে রিসেট করুন</string>
+    <string name="action_reorder_counter">%1$s পুনর্বিন্যাস করুন</string>
+    <string name="dialog_reset_to_default_title">কাউন্টারগুলো ডিফল্টে রিসেট করবেন?</string>
+    <string name="dialog_reset_to_default_message">সব কাউন্টার, গণনা ও ইতিহাস পাঁচটি প্রাথমিক কাউন্টার দিয়ে প্রতিস্থাপিত হবে। এটি ফিরিয়ে আনা যাবে না।</string>
+    <string name="dialog_reset_to_default_confirm">রিসেট</string>
+    <!-- Counter value setting -->
+    <string name="set_counter_value">কাউন্টারের মান নির্ধারণ করুন</string>
+
+    <!-- Language screen -->
+    <string name="language_title">ভাষা</string>
+    <string name="language_subtitle">অ্যাপে ব্যবহৃত ভাষা বেছে নিন।</string>
+
+    <!-- Settings sections and rows -->
+    <string name="settings_section_sound">শব্দ</string>
+    <string name="settings_section_vibration">কম্পন</string>
+    <string name="settings_section_display">প্রদর্শন</string>
+    <string name="settings_section_input">ইনপুট</string>
+    <string name="settings_section_reminder">রিমাইন্ডার</string>
+    <string name="settings_section_more">আরও</string>
+    <string name="settings_count_sound">গণনার শব্দ</string>
+    <string name="settings_round_sound">রাউন্ড সম্পন্নের শব্দ</string>
+    <string name="settings_count_vibration">গণনার কম্পন</string>
+    <string name="settings_round_vibration">রাউন্ড সম্পন্নের কম্পন</string>
+    <string name="settings_round_alert">রাউন্ড সম্পন্নের সতর্কতা</string>
+    <string name="settings_intensity">তীব্রতা</string>
+    <string name="settings_show_name">কাউন্টারের নাম দেখান</string>
+    <string name="settings_show_rounds">রাউন্ড দেখান</string>
+    <string name="settings_show_lap_limit">ল্যাপ সীমা দেখান</string>
+    <string name="settings_show_percent">শতাংশ দেখান</string>
+    <string name="settings_enable_reminder">দৈনিক রিমাইন্ডার চালু করুন</string>
+    <string name="settings_reminder_time">রিমাইন্ডারের সময়</string>
+    <string name="settings_theme">থিম</string>
+    <string name="settings_font">ফন্ট</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="settings_share_app">অ্যাপ শেয়ার করুন</string>
+    <string name="settings_share_chooser">শেয়ার</string>
+    <string name="settings_share_text">তাসবি — ব্যক্তিগত জিকির কাউন্টার</string>
+
+    <!-- Theme screen -->
+    <string name="theme_colour_theme">রঙের থিম</string>
+    <string name="theme_brightness">উজ্জ্বলতা</string>
+    <string name="theme_ocean">ওশান</string>
+    <string name="theme_sunset">সানসেট</string>
+    <string name="theme_forest">ফরেস্ট</string>
+    <string name="theme_lavender">ল্যাভেন্ডার</string>
+    <string name="theme_slate">স্লেট</string>
+    <string name="theme_mode_system">সিস্টেম</string>
+    <string name="theme_mode_light">হালকা</string>
+    <string name="theme_mode_dark">গাঢ়</string>
+
+    <!-- Font screen -->
+    <string name="font_digits_sample">অঙ্কের নমুনা: 0123456789</string>
+    <string name="font_digital">ডিজিটাল (মোনোস্পেস)</string>
+    <string name="font_roboto">রোবোটো (সিস্টেম ডিফল্ট)</string>
+    <string name="font_hollow">হলো (হালকা)</string>
+    <string name="font_ebg">ইবিজি (সেরিফ)</string>
+    <string name="font_light">ফন্ট লাইট</string>
+
+    <!-- Statistics screen -->
+    <string name="stats_share">শেয়ার</string>
+    <string name="stats_share_chooser">পরিসংখ্যান শেয়ার করুন</string>
+    <string name="stats_all_counters">সব কাউন্টার</string>
+    <string name="stats_activity">কার্যক্রম (%1$s)</string>
+    <string name="stats_daily_details">দৈনিক বিবরণ</string>
+    <string name="stats_daily_summary">%1$s: %2$dটি গণনা, %3$dটি রাউন্ড</string>
+    <string name="stats_monthly_summary">মাসিক সারাংশ (%1$s)</string>
+    <string name="stats_monthly_total">মোট: %1$d  •  সক্রিয় দিন: %2$d</string>
+    <string name="stats_previous_month">আগের মাস</string>
+    <string name="stats_next_month">পরের মাস</string>
+    <string name="stats_metric_today">আজ</string>
+    <string name="stats_metric_rounds">রাউন্ড</string>
+    <string name="stats_metric_best_streak">সেরা ধারাবাহিকতা</string>
+    <string name="stats_metric_lifetime">সর্বমোট</string>
+    <string name="stats_metric_average">দৈনিক গড়</string>
+    <string name="stats_metric_active_days">সক্রিয় দিন</string>
+    <string name="stats_metric_current_streak">বর্তমান ধারাবাহিকতা</string>
+    <string name="stats_metric_time">সময়</string>
+    <string name="stats_days_value">%1$dদিন</string>
+    <string name="stats_minutes_value">%1$dমিনিট</string>
+    <string name="stats_period_today">আজ</string>
+    <string name="stats_period_week">সপ্তাহ</string>
+    <string name="stats_period_month">মাস</string>
+    <string name="stats_period_3m">৩ মাস</string>
+    <string name="stats_period_6m">৬ মাস</string>
+    <string name="stats_period_1y">১ বছর</string>
+</resources>

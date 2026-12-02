@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ocean palette values that must exist outside Compose (window themes). -->
+    <color name="ocean_abyss">#FF03131F</color>
+    <color name="ocean_deep">#FF072A3F</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
