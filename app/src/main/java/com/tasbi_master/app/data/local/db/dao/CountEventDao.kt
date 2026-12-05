@@ -5,12 +5,20 @@ import androidx.room.Insert
 import androidx.room.Query
 import com.tasbi_master.app.data.local.db.entity.CountEventEntity
 import com.tasbi_master.app.data.local.db.entity.CountActionType
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CountEventDao {
 
     @Insert
     suspend fun insert(event: CountEventEntity)
+
+    @Insert
+    suspend fun insertAll(events: List<CountEventEntity>)
+
+    /** Row count used by auto-backup change detection. */
+    @Query("SELECT COUNT(*) FROM count_events")
+    fun observeCount(): Flow<Int>
 
     @Query("SELECT * FROM count_events WHERE counterId = :counterId AND undoable = 1 ORDER BY localId DESC LIMIT 1")
     suspend fun latestUndoable(counterId: String): CountEventEntity?

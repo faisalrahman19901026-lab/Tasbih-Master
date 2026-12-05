@@ -34,6 +34,9 @@ interface CounterDao {
     @Insert
     suspend fun insert(counter: CounterEntity)
 
+    @Insert
+    suspend fun insertAll(counters: List<CounterEntity>)
+
     @Update
     suspend fun update(counter: CounterEntity)
 

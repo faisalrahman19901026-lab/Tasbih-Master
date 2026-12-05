@@ -16,6 +16,10 @@ sealed interface TasbiDestination {
         override val route: String = "splash"
     }
 
+    data object Welcome : TasbiDestination {
+        override val route: String = "welcome"
+    }
+
     data object Home : TasbiDestination {
         override val route: String = "home"
     }
@@ -62,6 +66,14 @@ sealed interface TasbiDestination {
 
     data object Language : TasbiDestination {
         override val route: String = "language"
+    }
+
+    data object PrivacyPolicy : TasbiDestination {
+        override val route: String = "privacy-policy"
+    }
+
+    data object Terms : TasbiDestination {
+        override val route: String = "terms"
     }
 
     data object About : TasbiDestination {

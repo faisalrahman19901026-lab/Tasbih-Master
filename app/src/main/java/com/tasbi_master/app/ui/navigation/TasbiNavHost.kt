@@ -4,7 +4,11 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -16,8 +20,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.tasbi_master.app.R
+import com.tasbi_master.app.core.policy.LegalDocuments
 import com.tasbi_master.app.ui.screens.ComingSoonScreen
+import com.tasbi_master.app.ui.screens.LegalScreen
 import com.tasbi_master.app.ui.screens.SplashScreen
+import com.tasbi_master.app.ui.screens.WelcomeScreen
+import com.tasbi_master.app.ui.screens.LanguageIntroPopup
 import com.tasbi_master.app.ui.screens.counter.CounterEditorRoute
 import com.tasbi_master.app.ui.screens.counter.CounterListRoute
 import com.tasbi_master.app.ui.screens.counter.CounterViewModel
@@ -28,6 +36,7 @@ import com.tasbi_master.app.ui.screens.theme.FontPickerScreen
 import com.tasbi_master.app.ui.screens.theme.LanguagePickerScreen
 import com.tasbi_master.app.ui.screens.AboutScreen
 import com.tasbi_master.app.ui.screens.theme.ThemePickerScreen
+import com.tasbi_master.app.ui.theme.LANGUAGE_ENGLISH
 import com.tasbi_master.app.ui.viewmodel.SettingsViewModel
 import com.tasbi_master.app.ui.viewmodel.VolumeButtonViewModel
 
@@ -55,12 +64,42 @@ fun TasbiNavHost(
             route = TasbiDestination.Splash.route,
             exitTransition = { fadeOut(animationSpec = tween(durationMillis = 350)) }
         ) {
+            val syncChoice by settingsViewModel.syncChoice.collectAsStateWithLifecycle(null)
+
             SplashScreen(
+                onFinished = {
+                    if (syncChoice == null) {
+                        navController.navigate(TasbiDestination.Welcome.route) {
+                            popUpTo(TasbiDestination.Splash.route) { inclusive = true }
+                        }
+                    } else {
+                        navController.navigate(TasbiDestination.Home.route) {
+                            popUpTo(TasbiDestination.Splash.route) { inclusive = true }
+                        }
+                    }
+                }
+            )
+        }
+
+        composable(
+            route = TasbiDestination.Welcome.route,
+            enterTransition = { fadeIn(animationSpec = tween(durationMillis = 450)) },
+            exitTransition = { fadeOut(animationSpec = tween(durationMillis = 250)) }
+        ) {
+            WelcomeScreen(
+                settingsViewModel = settingsViewModel,
                 onFinished = {
                     navController.navigate(TasbiDestination.Home.route) {
                         popUpTo(TasbiDestination.Splash.route) { inclusive = true }
+                        popUpTo(TasbiDestination.Welcome.route) { inclusive = true }
                     }
-                }
+                },
+                // Fallback targets for the consent links when no browser can
+                // open the GitHub Markdown documents.
+                onOpenPrivacyPolicy = {
+                    navController.navigateOnce(TasbiDestination.PrivacyPolicy.route)
+                },
+                onOpenTerms = { navController.navigateOnce(TasbiDestination.Terms.route) }
             )
         }
 
@@ -68,6 +107,30 @@ fun TasbiNavHost(
             route = TasbiDestination.Home.route,
             enterTransition = { fadeIn(animationSpec = tween(durationMillis = 450)) }
         ) {
+            // First-launch / post-clear-data language popup: appears right
+            // after the sign-in (Welcome) step resolves, only while no
+            // language choice has been recorded. X / outside tap / back
+            // default to English and record the choice, so it never re-prompts.
+            val languageSelected by themeViewModel.languageSelected.collectAsStateWithLifecycle()
+            var showLanguageIntro by remember { mutableStateOf(false) }
+            LaunchedEffect(languageSelected) {
+                if (languageSelected == false) showLanguageIntro = true
+            }
+            if (showLanguageIntro) {
+                LanguageIntroPopup(
+                    onDismissToEnglish = {
+                        themeViewModel.setLanguage(LANGUAGE_ENGLISH)
+                        themeViewModel.setLanguageSelected(true)
+                        showLanguageIntro = false
+                    },
+                    onLanguageSelected = { code ->
+                        themeViewModel.setLanguage(code)
+                        themeViewModel.setLanguageSelected(true)
+                        showLanguageIntro = false
+                    }
+                )
+            }
+
             MainCounterRoute(
                 viewModel = counterViewModel,
                 settingsViewModel = settingsViewModel,
@@ -185,7 +248,31 @@ fun TasbiNavHost(
                 onOpenTheme = { navController.navigateOnce(TasbiDestination.Theme.route) },
                 onOpenFont = { navController.navigateOnce(TasbiDestination.Font.route) },
                 onOpenLanguage = { navController.navigateOnce(TasbiDestination.Language.route) },
+                onOpenPrivacyPolicy = { navController.navigateOnce(TasbiDestination.PrivacyPolicy.route) },
+                onOpenTerms = { navController.navigateOnce(TasbiDestination.Terms.route) },
                 onOpenAbout = { navController.navigateOnce(TasbiDestination.About.route) }
+            )
+        }
+
+        composable(
+            route = TasbiDestination.PrivacyPolicy.route,
+            enterTransition = { fadeIn(animationSpec = tween(durationMillis = 300)) },
+            exitTransition = { fadeOut(animationSpec = tween(durationMillis = 250)) }
+        ) {
+            LegalScreen(
+                document = LegalDocuments.privacyPolicy,
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = TasbiDestination.Terms.route,
+            enterTransition = { fadeIn(animationSpec = tween(durationMillis = 300)) },
+            exitTransition = { fadeOut(animationSpec = tween(durationMillis = 250)) }
+        ) {
+            LegalScreen(
+                document = LegalDocuments.termsOfUse,
+                onBack = { navController.popBackStack() }
             )
         }
 

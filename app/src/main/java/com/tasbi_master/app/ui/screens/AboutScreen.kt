@@ -1,5 +1,8 @@
 package com.tasbi_master.app.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,9 +23,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tasbi_master.app.R
+import com.tasbi_master.app.core.policy.LegalDocuments
 import com.tasbi_master.app.ui.theme.TasbiSpacing
 import com.tasbi_master.app.ui.components.OceanBackdrop
 import com.tasbi_master.app.ui.components.TasbiCard
@@ -30,6 +35,7 @@ import com.tasbi_master.app.ui.components.TasbiIconButton
 
 @Composable
 fun AboutScreen(onBack: () -> Unit) {
+    val context = LocalContext.current
     OceanBackdrop(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -81,7 +87,7 @@ fun AboutScreen(onBack: () -> Unit) {
                     text = stringResource(R.string.about_description),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Justify
                 )
                 Spacer(modifier = Modifier.height(TasbiSpacing.md))
                 TasbiCard(
@@ -91,7 +97,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         text = stringResource(R.string.about_privacy),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Justify
                     )
                 }
                 Spacer(modifier = Modifier.height(TasbiSpacing.md))
@@ -102,7 +108,7 @@ fun AboutScreen(onBack: () -> Unit) {
                         text = stringResource(R.string.about_no_ads),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Justify
                     )
                 }
                 Spacer(modifier = Modifier.height(TasbiSpacing.md))
@@ -110,10 +116,26 @@ fun AboutScreen(onBack: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(horizontal = TasbiSpacing.xs)
                 ) {
                     Text(
-                        text = stringResource(R.string.about_cloud_sync),
+                        text = stringResource(R.string.about_developer),
                         style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        textAlign = TextAlign.Center
+                        color = MaterialTheme.colorScheme.onSurface,
+                        textAlign = TextAlign.Justify
+                    )
+                    Spacer(modifier = Modifier.height(TasbiSpacing.xs))
+                    Text(
+                        text = LegalDocuments.REPOSITORY_URL,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        textAlign = TextAlign.Justify,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                runCatching {
+                                    context.startActivity(
+                                        Intent(Intent.ACTION_VIEW, Uri.parse(LegalDocuments.REPOSITORY_URL))
+                                    )
+                                }
+                            }
                     )
                 }
             }

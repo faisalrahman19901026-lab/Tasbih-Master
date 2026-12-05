@@ -137,9 +137,20 @@ private val themeSeeds = mapOf(
 fun tasbiColorScheme(theme: String, dark: Boolean): ColorScheme {
     val base = if (dark) OceanDarkColorScheme else OceanLightColorScheme
     val seed = themeSeeds[theme] ?: themeSeeds.getValue("ocean")
-    return base.copy(
+    val scheme = base.copy(
         primary = seed.primary,
         secondary = seed.secondary,
         tertiary = seed.tertiary
     )
+    // Ocean Dark (and System resolving to dark under Ocean) gets the
+    // dedicated seafoam accent on solid/filled controls and the Arabic dhikr
+    // text. Light, System-Light and every other colour theme are untouched.
+    return if (theme == "ocean" && dark) {
+        scheme.copy(
+            primary = OceanDarkAccent,
+            onPrimary = OceanDarkOnAccent
+        )
+    } else {
+        scheme
+    }
 }

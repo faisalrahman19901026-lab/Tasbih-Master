@@ -18,6 +18,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.tasbi_master.app.core.model.ThemeMode
+import com.tasbi_master.app.data.local.backup.BackupScheduler
 import com.tasbi_master.app.ui.navigation.TasbiNavHost
 import com.tasbi_master.app.ui.theme.LocalizedContext
 import com.tasbi_master.app.ui.theme.TasbiTheme
@@ -39,8 +40,12 @@ class MainActivity : ComponentActivity() {
         lifecycle.addObserver(LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_STOP) {
                 counterViewModel.stopAutoCounter()
+                settingsViewModel.onAppBackgrounded()
             }
         })
+
+        // Register the 1-hour background backup fallback once per install.
+        BackupScheduler.schedulePeriodic(this)
 
         setContent {
             val themeMode by themeViewModel.themeMode.collectAsStateWithLifecycle()

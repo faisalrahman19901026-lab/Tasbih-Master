@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Paths exposed by the update FileProvider declared in AndroidManifest.xml.
+   Downloaded APKs are staged under <cacheDir>/updates/ (preferred) or
+   <filesDir>/updates/ and shared with the system installer as content:// URIs.
+   Keep the exposed paths narrow so the provider never exposes the whole app dir.
+-->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path
+        name="updates_cache"
+        path="updates/" />
+    <files-path
+        name="updates_files"
+        path="updates/" />
+</paths>

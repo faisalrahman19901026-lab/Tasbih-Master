@@ -8,10 +8,14 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.util.Log
 import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.tasbi_master.app.R
 import com.tasbi_master.app.MainActivity
+import com.tasbi_master.app.data.local.datastore.PreferencesDataSource
+import com.tasbi_master.app.data.local.datastore.tasbiPreferencesDataStore
 import java.util.Calendar
 
 /**
@@ -43,54 +47,135 @@ object NotificationHelper {
     /** Schedules the next daily-reminder notification at the given hour:minute.
      *  If a reminder is already scheduled, it is replaced (sameIntent).
      *  Safe to call from BootReceiver.onReceive or from Settings UI.
+     *  Never throws — all alarm scheduling failures are caught and degraded.
      */
     fun scheduleDailyReminder(context: Context, hour: Int, minute: Int) {
-        // Ensure the notification channel exists before building notifications.
+        try {
+            // Ensure the notification channel exists before building notifications.
+            createChannelsIfNeeded(context)
+
+            // Build an intent that launches the main counter (or the settings
+            // screen) when the user taps the reminder notification.
+            val reminderIntent = Intent(context, MainActivity::class.java)
+            reminderIntent.setAction("com.tasbi_master.app.REMINDER_CLICK")
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                0, // request code
+                reminderIntent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+
+            // Compute the trigger time: next occurrence of hour:minute from now.
+            val triggerMillis = nextTriggerMillis(context, hour, minute)
+
+            // Use AlarmManager to wake the device at the right time.
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val alarmIntent = Intent(context, BootReceiver::class.java).apply {
+                action = "com.tasbi_master.app.BOOT_COMPLETED" // distinct action for clarity
+            }
+            val alarmPendingIntent = PendingIntent.getBroadcast(
+                context,
+                0, // request code
+                alarmIntent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            )
+
+            // Set the exact alarm. On Android 12+ this requires the
+            // SCHEDULE_EXACT_ALARM permission; if it is not granted or the call
+            // fails for any reason, fall back to a windowed alarm which does not
+            // require special permissions. Never throw from here.
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerMillis,
+                        alarmPendingIntent
+                    )
+                } else {
+                    alarmManager.set(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerMillis,
+                        alarmPendingIntent
+                    )
+                }
+            } catch (e: Exception) {
+                // Fall back to a windowed alarm (no special permission needed).
+                try {
+                    val windowMillis = 15 * 60 * 1000L // 15-minute window
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT) {
+                        alarmManager.setWindow(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            windowMillis,
+                            alarmPendingIntent
+                        )
+                    } else {
+                        alarmManager.set(
+                            AlarmManager.RTC_WAKEUP,
+                            triggerMillis,
+                            alarmPendingIntent
+                        )
+                    }
+                } catch (e2: Exception) {
+                    // Last resort: non-wakeup alarm, best effort.
+                    try {
+                        alarmManager.set(
+                            AlarmManager.RTC,
+                            triggerMillis,
+                            alarmPendingIntent
+                        )
+                    } catch (e3: Exception) {
+                        // Cannot schedule alarm — silently give up.
+                    }
+                }
+            }
+        } catch (e: Exception) {
+            // Any setup failure (channel, pending intent, etc.) — silently give up.
+            Log.e("NotificationHelper", "scheduleDailyReminder setup failed", e)
+        }
+    }
+
+    /** Cancels any previously scheduled daily-reminder alarm. Safe to call
+     *  when no alarm is scheduled (no-op). Never throws. */
+    fun cancelDailyReminder(context: Context) {
+        try {
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val alarmIntent = Intent(context, BootReceiver::class.java).apply {
+                action = "com.tasbi_master.app.BOOT_COMPLETED"
+            }
+            val alarmPendingIntent = PendingIntent.getBroadcast(
+                context,
+                0,
+                alarmIntent,
+                PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_NO_CREATE
+            )
+            if (alarmPendingIntent != null) {
+                alarmManager.cancel(alarmPendingIntent)
+                alarmPendingIntent.cancel()
+            }
+        } catch (e: Exception) {
+            Log.e("NotificationHelper", "cancelDailyReminder failed", e)
+        }
+    }
+
+    /** Posts the daily-reminder notification immediately. Reads the current
+     *  reminder state from DataStore — if reminders are disabled, this is a
+     *  no-op. Safe to call from an alarm-triggered receiver. */
+    suspend fun postDailyReminderNotification(context: Context) {
+        val prefs = PreferencesDataSource(context.tasbiPreferencesDataStore)
+        val settings = prefs.readAllSettings()
+        val enabled = settings["reminder_enabled"] as? Boolean ?: false
+        if (!enabled) return
+
         createChannelsIfNeeded(context)
 
-        // Build an intent that launches the main counter (or the settings
-        // screen) when the user taps the reminder notification.
-        val reminderIntent = Intent(context, MainActivity::class.java)
-        reminderIntent.setAction("com.tasbi_master.app.REMINDER_CLICK")
-        val pendingIntent = PendingIntent.getActivity(
+        val manager = NotificationManagerCompat.from(context)
+        val notification = buildDailyReminderNotification(
             context,
-            0, // request code
-            reminderIntent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
+            context.getString(R.string.app_title),
+            "daily_reminder"
         )
-
-        // Compute the trigger time: next occurrence of hour:minute from now.
-        val triggerMillis = nextTriggerMillis(context, hour, minute)
-
-        // Use AlarmManager to wake the device at the right time.
-        val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        val alarmIntent = Intent(context, BootReceiver::class.java).apply {
-            action = "com.tasbi_master.app.BOOT_COMPLETED" // distinct action for clarity
-        }
-        val alarmPendingIntent = PendingIntent.getBroadcast(
-            context,
-            0, // request code
-            alarmIntent,
-            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
-        )
-
-        // Set the exact alarm. Note: On Android 12+, exact alarms require
-        // the SCHEDULE_EXACT_ALARM permission; for personal apps targeting
-        // SDK 33+ the system may defer to Approximate alarms. We use
-        // AlarmManager.setExactAndAllowWhileIdle as a best-effort approach.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            alarmManager.setExactAndAllowWhileIdle(
-                AlarmManager.RTC_WAKEUP,
-                triggerMillis,
-                alarmPendingIntent
-            )
-        } else {
-            alarmManager.set(
-                AlarmManager.RTC_WAKEUP,
-                triggerMillis,
-                alarmPendingIntent
-            )
-        }
+        manager.notify(0, notification)
     }
 
     /**

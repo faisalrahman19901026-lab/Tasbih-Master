@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -96,6 +97,15 @@ fun SplashScreen(
         ),
         label = "splashTitleAlpha"
     )
+    val subtitleAlpha by animateFloatAsState(
+        targetValue = if (revealed) 1f else 0f,
+        animationSpec = tween(
+            durationMillis = 600,
+            delayMillis = 350,
+            easing = LinearOutSlowInEasing
+        ),
+        label = "splashSubtitleAlpha"
+    )
     val taglineAlpha by animateFloatAsState(
         targetValue = if (revealed) 1f else 0f,
         animationSpec = tween(
@@ -174,9 +184,10 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(TasbiSpacing.lg))
 
             Text(
-                text = stringResource(R.string.app_name),
+                text = stringResource(R.string.app_title),
                 style = MaterialTheme.typography.displaySmall,
                 color = Color.White,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.graphicsLayer {
                     alpha = titleAlpha
                     translationY = (1f - titleAlpha) * 10.dp.toPx()
@@ -186,29 +197,52 @@ fun SplashScreen(
             Spacer(modifier = Modifier.height(TasbiSpacing.xs))
 
             Text(
+                text = stringResource(R.string.app_subtitle),
+                style = MaterialTheme.typography.labelLarge,
+                color = Pearl.copy(alpha = 0.92f),
+                letterSpacing = 1.5.sp,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.graphicsLayer {
+                    alpha = subtitleAlpha
+                    translationY = (1f - subtitleAlpha) * 8.dp.toPx()
+                }
+            )
+        }
+
+        // Bottom block: tagline centered near the bottom with clean spacing,
+        // progress indicator beneath it.
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .safeDrawingPadding()
+                .padding(bottom = TasbiSpacing.xl)
+                .fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
                 text = stringResource(R.string.splash_tagline),
                 style = MaterialTheme.typography.labelMedium,
                 color = Pearl.copy(alpha = 0.92f),
                 letterSpacing = 2.sp,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                 modifier = Modifier.graphicsLayer {
                     alpha = taglineAlpha
                     translationY = (1f - taglineAlpha) * 8.dp.toPx()
                 }
             )
-        }
 
-        LinearProgressIndicator(
-            modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .safeDrawingPadding()
-                .padding(bottom = TasbiSpacing.xxl + TasbiSpacing.sm)
-                .width(112.dp)
-                .height(3.dp)
-                .graphicsLayer { alpha = progressAlpha },
-            color = OceanSpray,
-            trackColor = Color.White.copy(alpha = 0.20f),
-            strokeCap = StrokeCap.Round
-        )
+            Spacer(modifier = Modifier.height(TasbiSpacing.md))
+
+            LinearProgressIndicator(
+                modifier = Modifier
+                    .width(112.dp)
+                    .height(3.dp)
+                    .graphicsLayer { alpha = progressAlpha },
+                color = OceanSpray,
+                trackColor = Color.White.copy(alpha = 0.20f),
+                strokeCap = StrokeCap.Round
+            )
+        }
     }
 }
 

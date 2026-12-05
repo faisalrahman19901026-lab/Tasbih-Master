@@ -50,6 +50,23 @@ enum class TasbiButtonStyle {
     Destructive
 }
 
+/**
+ * Optional per-call colour overrides for [TasbiButton].
+ *
+ * Every field is nullable: `null` keeps the shared theme colour. The
+ * `disabled*` fields let a screen provide a readable disabled label instead of
+ * relying only on the default overall fade, which can wash the text out on a
+ * light background.
+ */
+data class TasbiButtonColorsOverride(
+    val container: Color? = null,
+    val content: Color? = null,
+    val border: Color? = null,
+    val disabledContainer: Color? = null,
+    val disabledContent: Color? = null,
+    val disabledBorder: Color? = null
+)
+
 private val PillShape: Shape = RoundedCornerShape(percent = 50)
 
 private data class TasbiButtonColors(
@@ -102,17 +119,38 @@ fun TasbiButton(
     style: TasbiButtonStyle = TasbiButtonStyle.Primary,
     enabled: Boolean = true,
     icon: Painter? = null,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
+    contentPadding: PaddingValues = PaddingValues(horizontal = 20.dp, vertical = 12.dp),
+    colorsOverride: TasbiButtonColorsOverride? = null
 ) {
-    val colors = tasbiButtonColors(style)
+    val baseColors = tasbiButtonColors(style)
     val interactionSource = remember { MutableInteractionSource() }
+
+    val containerBrush: Brush? = if (enabled) {
+        colorsOverride?.container?.let { SolidColor(it) } ?: baseColors.container
+    } else {
+        colorsOverride?.disabledContainer?.let { SolidColor(it) } ?: baseColors.container
+    }
+    val contentColor: Color = if (enabled) {
+        colorsOverride?.content ?: baseColors.content
+    } else {
+        colorsOverride?.disabledContent ?: baseColors.content
+    }
+    val borderColor: Color? = if (enabled) {
+        colorsOverride?.border ?: baseColors.border
+    } else {
+        colorsOverride?.disabledBorder ?: baseColors.border
+    }
+    // An explicit disabled label already reads as "disabled"; fading the whole
+    // row on top of it would wash the text out.
+    val hasExplicitDisabledLabel = !enabled && colorsOverride?.disabledContent != null
+    val rowAlpha = if (enabled || hasExplicitDisabledLabel) 1f else 0.7f
 
     Row(
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(PillShape)
-            .then(colors.container?.let { Modifier.background(it, PillShape) } ?: Modifier)
-            .then(colors.border?.let { Modifier.border(1.dp, it, PillShape) } ?: Modifier)
+            .then(containerBrush?.let { Modifier.background(it, PillShape) } ?: Modifier)
+            .then(borderColor?.let { Modifier.border(1.dp, it, PillShape) } ?: Modifier)
             .clickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
@@ -120,7 +158,7 @@ fun TasbiButton(
                 role = Role.Button,
                 onClick = onClick
             )
-            .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
+            .graphicsLayer { alpha = rowAlpha }
             .padding(contentPadding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -129,14 +167,14 @@ fun TasbiButton(
             Icon(
                 painter = icon,
                 contentDescription = null,
-                tint = colors.content,
+                tint = contentColor,
                 modifier = Modifier.size(18.dp)
             )
         }
         Text(
             text = text,
             style = MaterialTheme.typography.labelLarge,
-            color = colors.content
+            color = contentColor
         )
     }
 }
@@ -169,7 +207,7 @@ fun TasbiIconButton(
                 role = Role.Button,
                 onClick = onClick
             )
-            .graphicsLayer { alpha = if (enabled) 1f else 0.4f },
+            .graphicsLayer { alpha = if (enabled) 1f else 0.7f },
         contentAlignment = Alignment.Center
     ) {
         Icon(

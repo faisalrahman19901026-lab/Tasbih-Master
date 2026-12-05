@@ -1,0 +1,126 @@
+DRAFT LICENSE — pending legal review
+Tasbih Master
+
+Copyright (c) 2026 Md Faisal. All rights reserved.
+
+This is a source-available license, not an open source license. The source code
+may be used for personal and non-commercial purposes only. Commercial use,
+and use of the app name, logo, branding and UI assets, require prior written
+permission from the copyright holder.
+
+
+1. DEFINITIONS
+
+"Software" means the source code, build scripts, configuration, resources and
+documentation contained in the Tasbih Master repository, excluding the Branding.
+
+"Branding" means the names "Tasbih Master" and "TASBI", the app logo and icon,
+splash screens, store listings, screenshots, illustrations, themes, and any
+other visual or textual identity assets of the app.
+
+"Commercial Use" means any use that is intended for or directed toward
+commercial advantage or monetary compensation. This includes, without
+limitation, selling, licensing or renting the Software or a derivative;
+distributing it as a paid app or through paid services; distributing it with
+advertising or other monetisation; bundling it with a paid product or service;
+or using it internally by a business to generate revenue.
+
+"You" means the individual or legal entity exercising the permissions granted
+by this license.
+
+
+2. GRANT OF PERMISSION
+
+Subject to the terms of this license, the copyright holder grants You a
+worldwide, royalty-free, non-exclusive, non-transferable permission to:
+
+  (a) view, download, compile and run the Software for personal use;
+  (b) study the Software and modify it for personal, educational and
+      non-commercial purposes;
+  (c) create derivative works from the Software and share the resulting source
+      code for non-commercial purposes, provided that:
+        (i) this license and the copyright notice above are retained in full;
+        (ii) any distributed derivative is licensed under these same terms;
+        (iii) modified versions are clearly identified as modified and
+              unofficial, and do not use the Branding (see Section 4).
+
+No other rights are granted. All rights not expressly granted by this license
+are reserved by the copyright holder.
+
+
+3. COMMERCIAL USE
+
+Commercial Use of the Software or of any derivative work is expressly
+prohibited without the prior written permission of the copyright holder.
+
+To request permission for Commercial Use, contact the copyright holder through
+the project repository:
+https://github.com/faisalrahman19901026-lab/Tasbih-Master
+
+
+4. APP NAME, LOGO, BRANDING AND UI ASSETS
+
+All rights to the Branding are expressly reserved by the copyright holder.
+This license does not grant any right to use the Branding.
+
+Without prior written permission, You may not:
+
+  (a) use the name "Tasbih Master" or "TASBI", the logo, the app icon, or any
+      other Branding in a fork, derivative work, or redistribution;
+  (b) use any Branding in a way that suggests the copyright holder endorses,
+      sponsors, or is affiliated with You or Your version;
+  (c) use screenshots, store listings, promotional images, UI assets or visual
+      designs from the app in another product or publication.
+
+Any public derivative must use a different app name, icon and visual identity.
+
+
+5. ATTRIBUTION AND NOTICES
+
+You must keep the copyright notice and this license with every copy of the
+Software and with every derivative work. You must not remove or alter any
+copyright, license or attribution notices contained in the Software.
+
+
+6. TERMINATION
+
+This license terminates automatically if You breach any of its terms. On
+termination, You must stop using the Software and destroy all copies and
+derivative works in Your possession or control. Sections 3, 4, 5, 7, 8 and 9
+survive termination.
+
+
+7. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. YOU USE THE SOFTWARE AT
+YOUR OWN RISK.
+
+
+8. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE COPYRIGHT HOLDER SHALL
+NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE
+DAMAGES, OR FOR ANY LOSS OF DATA, PROFITS OR GOODWILL, ARISING OUT OF OR
+RELATING TO THE USE OF OR INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGES.
+
+
+9. NO SUPPORT OR MAINTENANCE OBLIGATION
+
+The copyright holder is not obligated to provide support, updates, bug fixes or
+maintenance of any kind under this license.
+
+
+10. SEVERABILITY
+
+If any provision of this license is found to be unenforceable, that provision
+shall be limited to the minimum extent necessary, and the remaining provisions
+shall remain in full force and effect.
+
+
+11. CONTACT
+
+Md Faisal
+https://github.com/faisalrahman19901026-lab/Tasbih-Master
